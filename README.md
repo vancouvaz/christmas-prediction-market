@@ -1,4 +1,4 @@
-# xmas-market
+# Christmas Prediction Market
 
 A prediction market for your living room. Everybody in the room predicts what will happen today: the board is on the TV, people play on their phones, and one person is the host.
 
@@ -11,8 +11,8 @@ It uses play points. There are no wallets, no accounts and no real money in the 
 You need [Node.js](https://nodejs.org) 18 or newer.
 
 ```bash
-git clone https://github.com/vancouvaz/xmas-market.git
-cd xmas-market
+git clone https://github.com/vancouvaz/christmas-prediction-market.git
+cd christmas-prediction-market
 npm install
 npm start
 ```

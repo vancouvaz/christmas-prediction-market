@@ -139,7 +139,7 @@ function isUnsorted(m) {
 }
 
 const DEFAULT_SETTINGS = Object.freeze({
-  title: 'Christmas Day Market',
+  title: 'Christmas Prediction Market',
   startBalance: 1000,
   liquidity: 150,
   prizePool: 100,
