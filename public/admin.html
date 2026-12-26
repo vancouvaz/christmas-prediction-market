@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101316">
+  <title>Admin desk</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="shell shell-wide">
+
+    <section id="view-pin" class="stack" style="padding-top:48px" hidden>
+      <h1 class="page-title">Admin desk</h1>
+      <form id="pin-form" class="stack" autocomplete="off">
+        <div>
+          <label class="label" for="pin-input">PIN from the terminal where the market is running</label>
+          <input class="field" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" required>
+        </div>
+        <p class="error-text" id="pin-error" hidden></p>
+        <button class="btn btn-primary" id="pin-button" type="submit" style="width:100%">Open</button>
+      </form>
+    </section>
+
+    <section id="view-desk" hidden>
+      <header class="bar">
+        <span class="bar-name">Admin desk</span>
+        <span class="muted" id="desk-summary"></span>
+      </header>
+      <p class="banner" id="offline" hidden>Lost the connection. Trying again…</p>
+
+      <div id="setup" style="margin-bottom:12px"></div>
+
+      <div id="pause-box" class="card pause" style="margin-bottom:12px">
+        <p class="pause-text" id="pause-text"></p>
+        <button class="btn" id="pause-button" type="button"></button>
+      </div>
+
+      <form id="add-form" class="card stack" style="margin-bottom:12px">
+        <div>
+          <label class="label" for="add-text">Add a question. It goes on the TV and the phones at once.</label>
+          <input class="field" id="add-text" maxlength="140" placeholder="Will dinner be on the table by 5pm?" required>
+        </div>
+        <div id="add-answers"></div>
+        <div class="row">
+          <label class="muted" for="add-close">Predictions close</label>
+          <select class="field" id="add-close" style="width:auto;flex:1 1 160px"></select>
+          <input class="field" id="add-close-time" type="time" style="width:auto" hidden>
+          <button class="btn btn-primary" type="submit">Add question</button>
+        </div>
+        <p class="error-text" id="add-error" hidden></p>
+      </form>
+
+      <div class="tabs tabs-tight tabs-six" role="tablist">
+        <button class="tab" role="tab" type="button" data-tab="queue" aria-selected="true">Queue</button>
+        <button class="tab" role="tab" type="button" data-tab="markets" aria-selected="false">Markets</button>
+        <button class="tab" role="tab" type="button" data-tab="players" aria-selected="false">Players</button>
+        <button class="tab" role="tab" type="button" data-tab="best" aria-selected="false">Best</button>
+        <button class="tab" role="tab" type="button" data-tab="payouts" aria-selected="false">Payouts</button>
+        <button class="tab" role="tab" type="button" data-tab="settings" aria-selected="false">Settings</button>
+      </div>
+
+      <div id="tab-queue" class="stack"></div>
+
+      <div id="tab-markets" hidden>
+        <div id="desk-note" class="card" style="margin-bottom:12px"></div>
+        <section id="top-value" class="card" style="margin-bottom:12px" hidden>
+          <h2 class="value-title">Most valuable questions</h2>
+          <p class="small muted">Most points in play right now, without cashed-out points. Tap one to go to it.</p>
+          <ol class="list" id="value-list"></ol>
+          <button class="btn btn-small btn-quiet" id="value-more" type="button" hidden></button>
+        </section>
+        <section id="settled" class="card" style="margin-bottom:12px" hidden>
+          <h2 class="value-title">Settled questions</h2>
+          <p class="small muted">Wrong answer? Change it here, or undo it. The points correct themselves.</p>
+          <ol class="list" id="settled-list"></ol>
+          <button class="btn btn-small btn-quiet" id="settled-more" type="button" hidden></button>
+        </section>
+        <div id="markets-list" class="stack" style="margin-top:12px"></div>
+      </div>
+
+      <div id="tab-players" hidden></div>
+      <div id="tab-best" hidden></div>
+      <div id="tab-payouts" hidden></div>
+
+      <div id="tab-settings" hidden>
+        <form id="settings-form" class="stack">
+          <div>
+            <label class="label" for="set-title">Name on the TV</label>
+            <input class="field" id="set-title" maxlength="40">
+          </div>
+          <div>
+            <label class="label" for="set-tv">The TV shows</label>
+            <select class="field" id="set-tv">
+              <option value="auto">Each view in turn</option>
+              <option value="board">Only the board</option>
+              <option value="spotlight">Only the spotlight</option>
+              <option value="ranks">Only the standings</option>
+              <option value="awards">The awards</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="set-pool">Prize pool in dollars (100 at most)</label>
+            <input class="field" id="set-pool" inputmode="decimal" maxlength="6">
+          </div>
+          <div>
+            <label class="label" for="set-mode">Who gets the prize</label>
+            <select class="field" id="set-mode">
+              <option value="profit">Shared by points won</option>
+              <option value="balance">Shared by all points</option>
+              <option value="places">Top three: 50%, 30%, 20%</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="set-start">Points each new player starts with</label>
+            <input class="field" id="set-start" inputmode="numeric" maxlength="6">
+          </div>
+          <div>
+            <label class="label" for="set-liquidity">Liquidity for new markets (higher means odds move more slowly)</label>
+            <input class="field" id="set-liquidity" inputmode="numeric" maxlength="5">
+          </div>
+          <label class="row"><input type="checkbox" id="set-join"> New players can join</label>
+          <label class="row"><input type="checkbox" id="set-questions"> Players can send questions</label>
+          <label class="row"><input type="checkbox" id="set-sound"> The TV plays a sound for predictions and results</label>
+          <p class="error-text" id="settings-error" hidden></p>
+          <button class="btn btn-primary" type="submit">Save settings</button>
+        </form>
+
+        <h2 class="section-title">Start over</h2>
+        <form id="reset-form" class="stack">
+          <p class="muted">Removes every player and market. The old game is kept as a file in the data folder.</p>
+          <div class="row">
+            <input class="field" id="reset-text" placeholder="Type RESET" autocomplete="off" style="flex:1 1 160px;width:auto">
+            <button class="btn btn-danger" type="submit">Reset the game</button>
+          </div>
+        </form>
+
+        <p style="margin-top:24px"><button class="btn btn-quiet btn-small" id="lock" type="button">Lock this desk</button></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/shared.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

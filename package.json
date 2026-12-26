@@ -1,0 +1,18 @@
+{
+  "name": "xmas-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A prediction market for your living room: a board on the TV, predictions on phones, and a desk for the host.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "bot": "node bot.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

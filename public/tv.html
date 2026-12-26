@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market board</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="tv">
+  <div class="tv-grid">
+    <header class="tv-head">
+      <h1 class="tv-title"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7-6.3-3.7-6.3 3.7 1.6-7L1.9 9.1l7.2-.7z"/></svg><span id="title">Christmas Day Market</span></h1>
+      <p class="tv-paused" id="paused" role="status" hidden>Predictions are paused</p>
+      <p class="tv-pool" id="pool"></p>
+      <p class="tv-now"><span class="tv-clock" id="clock"></span></p>
+    </header>
+
+    <section class="tv-act" id="act" hidden>
+      <h2>Recent activity</h2>
+      <div class="act-tape" id="act-tape"></div>
+    </section>
+
+    <main class="tv-stage" id="stage">
+      <div class="tv-view" id="view-board"></div>
+      <div class="tv-view" id="view-spot" hidden></div>
+      <div class="tv-view" id="view-ranks" hidden></div>
+      <div class="tv-view" id="view-awards" hidden></div>
+      <div class="tv-empty" id="empty" hidden>
+        <h2 id="empty-head">Opening the market…</h2>
+        <p id="empty-text"></p>
+      </div>
+      <div class="tv-result" id="result" hidden></div>
+    </main>
+
+    <aside class="tv-rail">
+      <div class="tv-join">
+        <p class="tv-join-head">Scan to play</p>
+        <img class="tv-qr" id="qr" alt="QR code that opens the market on a phone" hidden>
+        <p class="tv-url" id="url"></p>
+        <p class="muted" id="join-note" style="margin-top:0.6vh">Join the house Wi-Fi first</p>
+      </div>
+      <div class="tv-top" id="top-box">
+        <h2 id="top-head">Standings</h2>
+        <p class="tv-top-cols" id="top-cols" hidden>
+          <span class="n">Name</span>
+          <span class="v">Points</span>
+          <span class="w" id="top-col-prize">Prize</span>
+        </p>
+        <ol id="top"></ol>
+      </div>
+    </aside>
+
+    <footer class="tv-feed" id="feed"></footer>
+  </div>
+
+  <p class="tv-note" id="sound-note" hidden>Click this page once to turn the sound on</p>
+  <p class="tv-offline" id="offline" hidden>Lost the connection to the market. Trying again…</p>
+
+  <script src="/shared.js"></script>
+  <script src="/tv.js"></script>
+</body>
+</html>

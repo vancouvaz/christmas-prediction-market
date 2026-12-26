@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101316">
+  <title>Christmas Day Market</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="shell">
+
+    <section id="view-loading" class="empty">Opening the market…</section>
+
+    <section id="view-error" class="empty" hidden>
+      <p id="error-text">Cannot reach the market. Check that you are on the house Wi-Fi.</p>
+      <p style="margin-top:16px"><button class="btn" id="error-retry" type="button">Try again</button></p>
+    </section>
+
+    <section id="view-join" class="stack-lg" hidden>
+      <h1 class="page-title"><svg class="star" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7-6.3-3.7-6.3 3.7 1.6-7L1.9 9.1l7.2-.7z"/></svg><span id="join-title">Christmas Day Market</span></h1>
+      <ol class="steps" id="join-steps"></ol>
+      <form id="join-form" class="stack" autocomplete="off">
+        <div>
+          <label class="label" for="join-name">Your name</label>
+          <input class="field" id="join-name" name="name" maxlength="20" autocapitalize="words" autocomplete="off" required>
+        </div>
+        <p class="error-text" id="join-error" hidden></p>
+        <button class="btn btn-primary btn-wide" id="join-button" type="submit">Join</button>
+        <button class="btn btn-quiet btn-wide" id="join-to-rejoin" type="button">I already joined</button>
+      </form>
+    </section>
+
+    <section id="view-rejoin" class="stack-lg" hidden>
+      <h1 class="page-title">Get back in</h1>
+      <p class="muted">Type the name you joined with and your 4-digit code. If you do not have the code, ask the host.</p>
+      <form id="rejoin-form" class="stack" autocomplete="off">
+        <div>
+          <label class="label" for="rejoin-name">Your name</label>
+          <input class="field" id="rejoin-name" maxlength="20" autocapitalize="words" autocomplete="off" required>
+        </div>
+        <div>
+          <label class="label" for="rejoin-code">Your code</label>
+          <input class="field" id="rejoin-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required>
+        </div>
+        <p class="error-text" id="rejoin-error" hidden></p>
+        <button class="btn btn-primary btn-wide" id="rejoin-button" type="submit">Get back in</button>
+        <button class="btn btn-quiet btn-wide" id="rejoin-to-join" type="button">I am new here</button>
+      </form>
+    </section>
+
+    <section id="view-main" hidden>
+      <header class="bar">
+        <span class="bar-name" id="me-name"></span>
+        <span class="bar-balance"><strong id="me-balance">0</strong> points left</span>
+      </header>
+      <p class="banner" id="offline" hidden>Lost the connection. Check the Wi-Fi. If this stays, scan the code on the TV again.</p>
+
+      <p class="banner banner-paused" id="paused" role="status" hidden><strong>Predictions are paused.</strong> The host will start them again.</p>
+
+      <div id="home">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" type="button" data-tab="markets" aria-selected="true">Markets</button>
+          <button class="tab" role="tab" type="button" data-tab="bets" aria-selected="false">My picks</button>
+          <button class="tab" role="tab" type="button" data-tab="ranks" aria-selected="false">Standings</button>
+        </div>
+
+        <div id="tab-ask">
+          <form id="ask-form" class="card ask-card">
+            <label class="ask-title" for="ask-text">Ask your own question</label>
+            <textarea class="field" id="ask-text" maxlength="140" rows="2" placeholder="Will Grandma dance tonight?" required></textarea>
+            <p class="error-text" id="ask-error" hidden></p>
+            <button class="btn btn-primary btn-wide" id="ask-button" type="submit">Send my question</button>
+            <p class="small muted">A yes or no question, or one that starts with “Who”. The host checks it, then it goes on the TV.</p>
+            <ul class="list" id="ask-mine"></ul>
+          </form>
+        </div>
+        <div id="find" class="find" hidden>
+          <input class="field" id="find-text" type="search" maxlength="60" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="Search the questions" aria-label="Search the questions">
+          <button class="btn" id="find-clear" type="button" hidden>Clear</button>
+        </div>
+        <div id="filters" class="filters" hidden>
+          <div class="show" role="group" aria-label="Which questions to show">
+            <button class="show-part" type="button" data-show="" aria-pressed="true"><strong></strong><span>All</span></button>
+            <button class="show-part" type="button" data-show="todo" aria-pressed="false"><strong></strong><span>Not predicted</span></button>
+            <button class="show-part" type="button" data-show="done" aria-pressed="false"><strong></strong><span>Predicted</span></button>
+          </div>
+          <div class="menus">
+            <label class="menu"><span class="label">Group</span><select class="field" id="pick-group"></select></label>
+            <label class="menu"><span class="label">Order</span><select class="field" id="pick-order">
+              <option value="group">By group</option>
+              <option value="newest">Newest first</option>
+              <option value="points">Most points first</option>
+            </select></label>
+          </div>
+        </div>
+        <div id="tab-markets"></div>
+        <div id="tab-bets" hidden></div>
+
+        <div id="tab-ranks" hidden>
+          <p class="muted" id="ranks-note" style="margin-bottom:8px"></p>
+          <ul class="list" id="ranks-list"></ul>
+        </div>
+      </div>
+
+      <article id="market" hidden>
+        <div class="back-bar"><button class="btn btn-wide btn-back" id="mk-back" type="button"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to all markets</button></div>
+        <h1 class="mk-question" id="mk-question"></h1>
+        <p class="mk-odds" id="mk-odds"><span class="mk-pct" id="mk-pct"></span> <span class="muted" id="mk-pct-label"></span></p>
+        <div class="mk-chart" id="mk-chart"></div>
+        <div class="names names-two" id="mk-names-view" style="margin-top:12px" hidden></div>
+
+        <div id="mk-mine" class="stack" style="margin-top:16px"></div>
+
+        <section class="card stack" id="mk-bet" style="margin-top:16px">
+          <div id="mk-pick" hidden>
+            <p class="strong" style="margin-bottom:8px">Who will it be? Tap a name.</p>
+            <div class="names names-two" id="mk-names"></div>
+          </div>
+          <div class="pair" id="mk-sides">
+            <button class="btn btn-yes btn-side" id="mk-yes" type="button" aria-pressed="false"></button>
+            <button class="btn btn-no btn-side" id="mk-no" type="button" aria-pressed="false"></button>
+          </div>
+          <div>
+            <label class="label" for="mk-amount">Points to use</label>
+            <input class="field field-big" id="mk-amount" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off">
+            <div class="chips chips-even" id="mk-chips" style="margin-top:8px"></div>
+          </div>
+          <dl class="quote" id="mk-quote"></dl>
+          <p class="error-text" id="mk-error" hidden></p>
+          <button class="btn btn-primary btn-wide btn-stay" id="mk-confirm" type="button"></button>
+        </section>
+        <p class="card muted" id="mk-paused" style="margin-top:16px" hidden>You cannot predict or cash out while the host has paused the game. Your picks are safe.</p>
+        <p class="card muted" id="mk-closed" style="margin-top:16px" hidden>Predictions are closed. Waiting for the host to call the answer.</p>
+
+        <div class="card-facts" id="mk-facts" style="margin-top:20px"></div>
+        <h2 class="section-title">Latest predictions</h2>
+        <ul class="list" id="mk-recent"></ul>
+        <h2 class="section-title">Who has points on what</h2>
+        <div class="pair" id="mk-holders"></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="sheet-scrim" id="sheet" hidden>
+    <div class="sheet stack" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h2 class="sheet-title" id="sheet-title"></h2>
+      <p id="sheet-text"></p>
+      <p class="code" id="sheet-code" hidden></p>
+      <div id="sheet-parts" hidden>
+        <p class="small muted" id="sheet-parts-label">How much do you want to cash out?</p>
+        <div class="chips chips-even" role="group" aria-labelledby="sheet-parts-label" style="margin-top:8px">
+          <button class="chip" type="button" data-part="0.25">25%</button>
+          <button class="chip" type="button" data-part="0.5">Half</button>
+          <button class="chip" type="button" data-part="0.75">75%</button>
+          <button class="chip" type="button" data-part="1">All</button>
+        </div>
+        <label class="label" for="sheet-points" style="margin-top:12px">Or type how many points you want</label>
+        <input class="field" id="sheet-points" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="7">
+      </div>
+      <dl class="quote" id="sheet-quote"></dl>
+      <p class="error-text" id="sheet-error" hidden></p>
+      <div class="pair" id="sheet-actions">
+        <button class="btn btn-quiet" id="sheet-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="sheet-confirm" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/shared.js"></script>
+  <script src="/play.js"></script>
+</body>
+</html>
